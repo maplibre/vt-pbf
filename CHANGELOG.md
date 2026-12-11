@@ -6,11 +6,10 @@
 - _...Add new stuff here..._
 
 ## 4.3.4
-### ✨ Features and improvements
 
 ### 🐞 Bug fixes
+
 - Bundle the type declarations into one `dist/index.d.ts` with `rolldown-plugin-dts`, so consumers type-checking with `moduleResolution` `node16` or `nodenext` no longer get TS2834 ([#71](https://github.com/maplibre/vt-pbf/issues/71))
-- Bundle declarations with rolldown-plugin-dts (#71) ([#73](https://github.com/maplibre/vt-pbf/pull/73)) (by [@andreashuemer](https://github.com/andreashuemer))
 
 ## 4.3.3
 
