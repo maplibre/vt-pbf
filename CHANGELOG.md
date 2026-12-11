@@ -3,7 +3,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- _...Add new stuff here..._
+- Write a `Date` property as its ISO string instead of quoted JSON, and skip an invalid `Date`
 
 ## 4.3.4
 

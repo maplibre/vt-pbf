@@ -96,7 +96,9 @@ function writeFeature(context: Context, pbf: PbfWriter) {
 
 function writeProperties(context: Context, pbf: PbfWriter) {
     for (const key in context.feature?.properties) {
-        let value = context.feature.properties[key];
+        const property: unknown = context.feature.properties[key];
+        // a Date has no tile value type: write its ISO string, not quoted JSON (an invalid Date has none and is skipped)
+        let value = property instanceof Date ? property.toJSON() : property as string | number | boolean;
 
         let keyIndex = context.keycache[key];
         if (value == null) continue // don't encode null/undefined value properties

@@ -92,6 +92,33 @@ describe('property encoding', () => {
     expect(second.e).toStrictEqual(false);
   });
 
+  test('property encoding: Date values as ISO strings, invalid Dates skipped', () => {
+    const orig: GeoJSON.Feature = {
+      type: 'Feature',
+      properties: {
+        date: new Date('2025-07-16T10:00:00.000Z'),
+        invalid: new Date('not a date'),
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [0, 0]
+      }
+    };
+
+    const tileindex = new GeoJSONVT(orig, {});
+    const tile = tileindex.getTile(1, 0, 0)!;
+    const buff = fromGeojsonVt({ geojsonLayer: tile }, undefined);
+    const vt = new VectorTile(new PbfReader(buff));
+    const properties = vt.layers.geojsonLayer.feature(0).properties;
+
+    expect(properties.date).toStrictEqual('2025-07-16T10:00:00.000Z');
+    expect(properties).not.toHaveProperty('invalid');
+
+    const prefixed = fromVectorTileJs(new GeoJSONWrapper(tile.features), '__json__:');
+    const layer = new VectorTile(new PbfReader(prefixed)).layers[GEOJSON_TILE_LAYER_NAME];
+    expect(layer.feature(0).properties.date).toStrictEqual('2025-07-16T10:00:00.000Z');
+  });
+
   test('number encoding https://github.com/mapbox/vt-pbf/pull/11', () => {
     const orig: GeoJSON.Feature = {
       type: 'Feature',
