@@ -1,15 +1,29 @@
 import {defineConfig} from 'rolldown';
+import {dts} from 'rolldown-plugin-dts';
 
-export default defineConfig({
-    input: ['index.ts'],
-    output: {
-        file: 'dist/index.es.js',
-        format: 'es',
-        sourcemap: true
+const external = ['pbf', '@mapbox/point-geometry'];
+
+export default defineConfig([
+    {
+        input: ['index.ts'],
+        output: {
+            file: 'dist/index.es.js',
+            format: 'es',
+            sourcemap: true
+        },
+        onwarn: (message) => {
+            console.error(message);
+            throw message;
+        },
+        external
     },
-    onwarn: (message) => {
-        console.error(message);
-        throw message;
-    },
-    external: ['pbf', '@mapbox/point-geometry']
-});
+    {
+        input: {index: 'index.ts'},
+        output: {
+            dir: 'dist',
+            format: 'es'
+        },
+        external,
+        plugins: [dts({dtsOnly: true})]
+    }
+]);
