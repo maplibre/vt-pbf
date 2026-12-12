@@ -15,9 +15,14 @@ export interface GeoJSONOptions {
     extent: number;
 }
 
-// A Date has no tile value type, so read it as its ISO string (null if the Date is invalid).
-// This wrapper is also used unserialized, so converting only when writing the PBF is not enough.
-// The tags are only copied when there is a Date among them.
+/**
+ * Replaces `Date` values with their ISO string, as a `Date` has no tile value type.
+ *
+ * This is done here and not only when writing the PBF, because the wrapper is also used unserialized.
+ *
+ * @param tags - the tags of a feature, which are not modified
+ * @returns the same object if it holds no `Date`, otherwise a copy where each `Date` is an ISO string, or `null` if the `Date` is invalid
+ */
 function datesToStrings(tags: NonNullable<Feature['tags']>): VectorTileFeatureLike['properties'] {
     const values = tags as Record<string, unknown>;
     let copy: Record<string, unknown> | undefined;
