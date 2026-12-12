@@ -6,11 +6,9 @@
 - _...Add new stuff here..._
 
 ## 4.3.5
-### ✨ Features and improvements
 
 ### 🐞 Bug fixes
-- Write a `Date` property as its ISO string instead of quoted JSON, and skip an invalid `Date`
-- fix: write Date properties as ISO strings ([#77](https://github.com/maplibre/vt-pbf/pull/77)) (by [@OhKazakh](https://github.com/OhKazakh))
+- Fix write Date properties as ISO strings ([#77](https://github.com/maplibre/vt-pbf/pull/77)) (by [@OhKazakh](https://github.com/OhKazakh))
 
 ## 4.3.4
 
