@@ -31,7 +31,7 @@
     "@mapbox/geojson-fixtures": "^2.0.0",
     "@mapbox/mvt-fixtures": "^4.0.0",
     "@mapbox/vector-tile": "^3.0.0",
-    "@maplibre/geojson-vt": "^6.3.0",
+    "@maplibre/geojson-vt": "^7.0.1",
     "@maplibre/vtvalidate": "^0.4.2",
     "@types/geojson-equality": "^0.2.2",
     "@types/node": "^26.6.11",
