@@ -15,6 +15,22 @@ export interface GeoJSONOptions {
     extent: number;
 }
 
+// A Date has no tile value type, so read it as its ISO string (null if the Date is invalid).
+// This wrapper is also used unserialized, so converting only when writing the PBF is not enough.
+// The tags are only copied when there is a Date among them.
+function datesToStrings(tags: NonNullable<Feature['tags']>): VectorTileFeatureLike['properties'] {
+    const values = tags as Record<string, unknown>;
+    let copy: Record<string, unknown> | undefined;
+    for (const key in values) {
+        const value = values[key];
+        if (value instanceof Date) {
+            copy ??= {...values};
+            copy[key] = value.toJSON();
+        }
+    }
+    return (copy ?? values) as VectorTileFeatureLike['properties'];
+}
+
 class FeatureWrapper implements VectorTileFeatureLike {
     feature: Feature;
     type: VectorTileFeatureLike['type'];
@@ -25,7 +41,7 @@ class FeatureWrapper implements VectorTileFeatureLike {
     constructor(feature: Feature, extent: number) {
         this.feature = feature;
         this.type = feature.type;
-        this.properties = feature.tags ? feature.tags : {};
+        this.properties = feature.tags ? datesToStrings(feature.tags) : {};
         this.extent = extent;
 
         // If the feature has a top-level `id` property, copy it over, but only

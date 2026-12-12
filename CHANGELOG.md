@@ -3,7 +3,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- _...Add new stuff here..._
+- Read a `Date` property from `GeoJSONWrapper` as its ISO string, not as a `Date` object
 
 ## 4.3.5
 

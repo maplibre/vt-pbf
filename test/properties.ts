@@ -119,6 +119,20 @@ describe('property encoding', () => {
     expect(layer.feature(0).properties.date).toStrictEqual('2025-07-16T10:00:00.000Z');
   });
 
+  test('property encoding: GeoJSONWrapper reads Date values as ISO strings', () => {
+    const date = new Date('2025-07-16T10:00:00.000Z');
+    const tags = {date, invalid: new Date('not a date'), name: 'a'};
+    const plain = {name: 'b'};
+    const wrapper = new GeoJSONWrapper([
+      {type: 1, geometry: [0, 0], tags},
+      {type: 1, geometry: [0, 0], tags: plain}
+    ] as unknown as ConstructorParameters<typeof GeoJSONWrapper>[0]);
+
+    expect(wrapper.feature(0).properties).toStrictEqual({date: '2025-07-16T10:00:00.000Z', invalid: null, name: 'a'});
+    expect(tags.date).toBe(date);
+    expect(wrapper.feature(1).properties).toBe(plain);
+  });
+
   test('number encoding https://github.com/mapbox/vt-pbf/pull/11', () => {
     const orig: GeoJSON.Feature = {
       type: 'Feature',
